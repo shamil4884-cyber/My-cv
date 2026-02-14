@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shamil | Full Stack Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+<body>
+
+    <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
+    <div class="resume-container">
+        <aside class="sidebar">
+            <div class="profile-section reveal-left">
+                <div class="profile-img-container">
+                    <img src="images/20260129_150738.jpg" alt="Shamil Profile Photo">
+                </div>
+                <h1 class="name">SHAMIL</h1>
+                <p class="title">Full Stack Developer</p>
+            </div>
+            <div class="contact-info reveal-left">
+                <div class="contact-item"><i class="fas fa-envelope"></i><p>shamil4884@gmail.com</p></div>
+                <div class="contact-item"><i class="fas fa-map-marker-alt"></i><p>Kochi, Kerala</p></div>
+                <a href="mailto:shamil4884@gmail.com?subject=Job Inquiry" class="contact-btn"><i class="fas fa-paper-plane"></i> Contact Me</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="section reveal-bottom">
+                <h2 class="section-title"><i class="fas fa-user-tie"></i> Summary</h2>
+                <p>Innovative <strong>Full Stack Developer</strong> and BCA graduate from the University of Calicut. Expert in building integrated systems like the <strong>Smart Car Parking System</strong> using Python, Django, and Flutter.</p>
+            </section>
+
+            <section class="section reveal-bottom">
+                <h2 class="section-title"><i class="fas fa-laptop-code"></i> Technical Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-card reveal-card"><i class="fab fa-python python-icon"></i><span>Python / Django</span></div>
+                    <div class="skill-card reveal-card"><i class="fas fa-mobile-alt flutter-icon"></i><span>Flutter / Android</span></div>
+                    <div class="skill-card reveal-card"><i class="fab fa-java java-icon"></i><span>Java / DBMS</span></div>
+                    <div class="skill-card reveal-card"><i class="fab fa-html5 html-icon"></i><span>HTML5 / CSS3</span></div>
+                    <div class="skill-card reveal-card"><i class="fas fa-terminal shell-icon"></i><span>C / C++ / Shell</span></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        const icon = document.getElementById('theme-icon');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+        btn.addEventListener('click', () => {
+            icon.classList.add('icon-spin');
+            setTimeout(() => {
+                let theme = document.documentElement.getAttribute('data-theme');
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    icon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    icon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                }
+            }, 250);
+            setTimeout(() => icon.classList.remove('icon-spin'), 600);
+        });
+        ScrollReveal().reveal('.reveal-left', { origin: 'left', distance: '30px', duration: 1000, delay: 200 });
+        ScrollReveal().reveal('.reveal-bottom', { origin: 'bottom', distance: '30px', duration: 1000, interval: 150 });
+        ScrollReveal().reveal('.reveal-card', { origin: 'bottom', distance: '20px', duration: 800, interval: 100, scale: 0.9 });
+    </script>
+</body>
+</html>
